@@ -17,7 +17,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
 document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu();});
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-interest]').forEach(link=>link.addEventListener('click',()=>{const value=link.dataset.interest;document.querySelectorAll('input[name="service"]').forEach(input=>input.checked=input.value===value);}));
-if(document.querySelector('#contact-form')){document.querySelector('#contact-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;const name=form.elements.name;const business=form.elements.business;[name,business].forEach(input=>input.setCustomValidity(input.value.trim()?'':'Preencha este campo.'));if(!form.reportValidity())return;const service=form.elements.service.value;const message=`Olá! Vim pelo site da Franzzz e quero a análise gratuita. Meu nome é ${name.value.trim()}, da empresa ${business.value.trim()}. Tenho interesse em ${service.toLowerCase()}.`;if(typeof window.gtag==='function')window.gtag('event','generate_lead',{method:'whatsapp_form',service});const url=`https://wa.me/5555991404483?text=${encodeURIComponent(message)}`;window.open(url,'_blank','noopener,noreferrer');const status=document.querySelector('#form-status');status.textContent='Sua mensagem está pronta. Se o WhatsApp não abriu, ';const fallback=document.createElement('a');fallback.href=url;fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.textContent='clique aqui para continuar ↗';fallback.style.textDecoration='underline';status.append(fallback);});
+if(document.querySelector('#contact-form')){document.querySelector('#contact-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;const name=form.elements.name;const business=form.elements.business;[name,business].forEach(input=>input.setCustomValidity(input.value.trim()?'':'Preencha este campo.'));if(!form.reportValidity())return;const service=form.elements.service.value;const message=`Olá! Vim pelo site da Franzzz e quero a análise gratuita. Meu nome é ${name.value.trim()}, da empresa ${business.value.trim()}. Tenho interesse em ${service.charAt(0).toLowerCase()+service.slice(1)}.`;if(typeof window.gtag==='function')window.gtag('event','generate_lead',{method:'whatsapp_form',service});const url=`https://wa.me/5555991404483?text=${encodeURIComponent(message)}`;window.open(url,'_blank','noopener,noreferrer');const status=document.querySelector('#form-status');status.textContent='Sua mensagem está pronta. Se o WhatsApp não abriu, ';const fallback=document.createElement('a');fallback.href=url;fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.textContent='clique aqui para continuar ↗';fallback.style.textDecoration='underline';status.append(fallback);});
 document.querySelectorAll('#contact-form > input').forEach(input=>input.addEventListener('input',()=>input.setCustomValidity('')));}
 if(document.querySelector('#year'))document.querySelector('#year').textContent=new Date().getFullYear();
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link=>link.addEventListener('click',()=>{
@@ -156,6 +156,9 @@ const heroSwitch = (() => {
   });
   select(tabs[0]);
 })();
+
+/* Links que abrem uma aba de serviço (cards de "Para quem é") */
+$$('[data-open-tab]').forEach(a => a.addEventListener('click', () => { const t = document.getElementById(a.dataset.openTab); if (t) t.click(); }));
 
 /* Princípios: um aberto por vez; no desktop também abre no hover */
 (() => {
